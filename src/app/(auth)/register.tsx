@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Link, useRouter } from "expo-router";
-import { AlertCircle, Check, Eye, EyeOff, ChevronLeft } from "lucide-react-native";
-import { authApi, getApiError } from "@/api";
+import { AlertCircle, Check, Eye, EyeOff, ChevronLeft, Gift } from "lucide-react-native";
+import { authApi, getApiError, referralsApi } from "@/api";
+import type { ReferralValidation } from "@/api";
 import { COLORS } from "@/constants/brand";
 import { useAuthStore } from "@/store/authStore";
+import { getPendingReferralCode } from "@/lib/referralDevice";
 import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import { handleGoogleResponse, useGoogleIdTokenRequest } from "@/hooks/useGoogleAuth";
 import { AuthPrimaryButton, GoogleButton, OrDivider, AuthInput } from "@/components/forms";
@@ -38,8 +40,29 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [googleBusy, setGoogleBusy] = useState(false);
+  const [referral, setReferral] = useState<{
+    code: string;
+    info?: ReferralValidation;
+    invalid?: boolean;
+  } | null>(null);
   const { request: googleRequest, response: googleResponse, promptAsync: promptGoogle, configured: googleConfigured } =
     useGoogleIdTokenRequest();
+
+  useEffect(() => {
+    let active = true;
+    getPendingReferralCode().then(async (code) => {
+      if (!code) return;
+      try {
+        const info = await referralsApi.validate(code);
+        if (active) setReferral({ code, info });
+      } catch {
+        if (active) setReferral({ code, invalid: true });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!googleResponse) return;
@@ -94,6 +117,43 @@ export default function Register() {
 
           <Text className="text-[26px] font-grotesk-extrabold text-gray-950">Create account.</Text>
           <Text className="font-manrope text-sm text-gray-400 mt-2 mb-8">Sign up to start shopping on LEL Store.</Text>
+
+          {referral && (
+            <View
+              className="flex-row items-start gap-2 rounded-xl p-3 mb-4"
+              style={{
+                backgroundColor: referral.invalid ? "#fef2f2" : COLORS.primarySoft,
+                borderWidth: 1,
+                borderColor: referral.invalid ? "#fecaca" : "#ffd9cb",
+              }}
+            >
+              {referral.invalid ? (
+                <AlertCircle size={16} color="#ef4444" style={{ marginTop: 1 }} />
+              ) : (
+                <Gift size={16} color={COLORS.primary} style={{ marginTop: 1 }} />
+              )}
+              <View className="flex-1">
+                {referral.info ? (
+                  <>
+                    <Text className="font-grotesk-bold text-sm" style={{ color: COLORS.primaryDark }}>
+                      Referral applied
+                    </Text>
+                    <Text className="font-manrope text-xs text-gray-600 mt-0.5">
+                      {referral.info.referrer_name
+                        ? `${referral.info.referrer_name} invited you. `
+                        : ""}
+                      Verify your email after signing up to complete the referral.
+                    </Text>
+                  </>
+                ) : (
+                  <Text className="font-manrope text-xs text-red-600">
+                    This referral link is invalid or has expired. You can still
+                    create an account.
+                  </Text>
+                )}
+              </View>
+            </View>
+          )}
 
           {error && (
             <View className="flex-row items-center gap-2 bg-red-50 border border-red-100 rounded-xl p-3 mb-4">

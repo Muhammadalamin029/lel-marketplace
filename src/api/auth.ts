@@ -2,7 +2,18 @@ import { api } from "./client";
 import { storage } from "./storage";
 
 export interface LoginPayload { email: string; password: string }
-export interface RegisterPayload { name: string; email: string; phone: string; password: string }
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  phone: string;
+  password: string;
+  referral_code?: string;
+  device_id?: string;
+}
+export interface GoogleAuthReferral {
+  referral_code?: string;
+  device_id?: string;
+}
 export interface TokenResponse { access_token: string; refresh_token: string }
 export interface UserProfile {
   id: string;
@@ -51,9 +62,14 @@ export const authApi = {
   },
 
   /** POST /auth/google — customer sign-in with a Google ID token (web parity). */
-  async googleLogin(idToken: string): Promise<TokenResponse> {
+  async googleLogin(
+    idToken: string,
+    referral?: GoogleAuthReferral,
+  ): Promise<TokenResponse> {
     const { data } = await api.post<TokenResponse>("/auth/google", {
       id_token: idToken,
+      referral_code: referral?.referral_code,
+      device_id: referral?.device_id,
     });
     await storage.setTokens(data.access_token, data.refresh_token);
     return data;
@@ -65,6 +81,8 @@ export const authApi = {
       email: payload.email,
       phone: payload.phone,
       password: payload.password,
+      referral_code: payload.referral_code,
+      device_id: payload.device_id,
     });
     await storage.setTokens(data.access_token, data.refresh_token);
     return data;

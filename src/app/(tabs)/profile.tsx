@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import {
   User, MapPin, ShieldCheck, Package, Heart, Bell, Settings,
   HelpCircle, LogOut, Star, ChevronRight, CheckCircle, FileText,
-  CreditCard, Grid3x3, Info, Landmark, AlertCircle, ClipboardList, Truck,
+  CreditCard, Grid3x3, Info, Landmark, AlertCircle, ClipboardList, Truck, Gift,
 } from "lucide-react-native";
 import { COLORS } from "@/constants/brand";
 import { useAuthStore } from "@/store/authStore";
@@ -195,6 +195,7 @@ export default function ProfileScreen() {
               { icon: Package, label: "My orders", route: "/orders", meta: orderCount ?? undefined },
               { icon: Heart, label: "Wishlist", route: "/(tabs)/wishlist", meta: savedCount ?? undefined },
               { icon: Landmark, label: "Financing & plans", route: "/my-financing-application", meta: financeMeta ?? undefined },
+              { icon: Gift, label: "Refer & Earn", route: "/referrals", meta: "invite friends" },
               { icon: Bell, label: "Notifications", route: "/notifications", meta: unreadCount ?? undefined },
             ]}
           />

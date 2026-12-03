@@ -1,5 +1,10 @@
 import { create } from "zustand";
 import { authApi, storage, getApiError, authEventEmitter } from "@/api";
+import {
+  clearPendingReferralCode,
+  getDeviceId,
+  getPendingReferralCode,
+} from "@/lib/referralDevice";
 import type {
   UserProfile,
   CustomerProfileData,
@@ -92,7 +97,15 @@ export const useAuthStore = create<AuthState>((set, get) => {
     loginWithGoogle: async (idToken) => {
       set({ isLoading: true, error: null });
       try {
-        await authApi.googleLogin(idToken);
+        const [referralCode, deviceId] = await Promise.all([
+          getPendingReferralCode(),
+          getDeviceId(),
+        ]);
+        await authApi.googleLogin(idToken, {
+          referral_code: referralCode ?? undefined,
+          device_id: deviceId,
+        });
+        await clearPendingReferralCode();
         const { user, profile } = await authApi.getMe();
         if (user.role !== "customer") {
           await storage.clearTokens();
@@ -114,7 +127,16 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
     registerCustomer: async (payload) => {      set({ isLoading: true, error: null });
       try {
-        await authApi.registerCustomer(payload);
+        const [referralCode, deviceId] = await Promise.all([
+          getPendingReferralCode(),
+          getDeviceId(),
+        ]);
+        await authApi.registerCustomer({
+          ...payload,
+          referral_code: referralCode ?? undefined,
+          device_id: deviceId,
+        });
+        await clearPendingReferralCode();
         // Don't set isAuthenticated — user must verify email first
         set({ isLoading: false });
       } catch (e) {

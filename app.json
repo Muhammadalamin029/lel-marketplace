@@ -9,7 +9,8 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/app-icon.png",
-      "bundleIdentifier": "com.lelstore.app",
+      "bundleIdentifier": "com.lelstore.mobile",
+      "buildNumber": "10",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -21,7 +22,8 @@
         "foregroundImage": "./assets/images/app-icon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.lelstore.app"
+      "package": "com.lelstore.mobile",
+      "versionCode": 10
     },
     "web": {
       "output": "static",
@@ -33,7 +35,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to set a profile picture.",
-          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to take a profile photo."
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to take a profile photo.",
+          "microphonePermission": false
         }
       ],
       [
@@ -73,6 +76,12 @@
       "eas": {
         "projectId": "776ba99d-3a0e-456c-b84e-33ca6466e8ee"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/776ba99d-3a0e-456c-b84e-33ca6466e8ee"
     }
   }
 }

@@ -1,6 +1,6 @@
 # Google Play Console — field-by-field answers for LEL Store
 
-Package: `com.lelstore.app` · Version: 1.0.0 · Track plan: internal → production
+Package: `com.lelstore.mobile` · Version: 1.0.0 (versionCode 10) · Track plan: internal → production
 Sources checked September 2026: Play Console help (App content, Store
 listing, Publishing overview, Play Console requirements), 2026 policy
 checklists. Re-verify target-API and testing rules on the day you submit —

@@ -19,6 +19,7 @@ export type { LegalSlug, LegalDocumentResponse } from "./public";
 export { dashboardApi } from "./dashboard";
 export type { CustomerStats } from "./dashboard";
 export { financingApi } from "./financing";
+export { referralsApi } from "./referrals";
 
 export type { LoginPayload, RegisterPayload, UserProfile, CustomerProfileData, PasswordPolicy, PasswordStrength } from "./auth";
 export type { Product, Car, Property, ProductImage, CarUnit, PropertyUnit } from "./products";
@@ -38,3 +39,16 @@ export type {
   FinancingApplicationStatus,
   FinancingApplicationSubmitPayload,
 } from "./financing";
+export type {
+  ReferralCampaign,
+  ReferralCampaignStatus,
+  ReferralClaim,
+  ReferralClaimOrderResult,
+  ReferralClaimStatus,
+  ReferralEntry,
+  ReferralOrderSummary,
+  ReferralParticipation,
+  ReferralParticipationStatus,
+  ReferralRewardProduct,
+  ReferralValidation,
+} from "./referrals";

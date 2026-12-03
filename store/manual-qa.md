@@ -71,7 +71,7 @@ track. Needs a backend with the October 2026 legal content saved
 ## Release build
 
 - [ ] `eas build --platform android --profile production` succeeds
-- [ ] AAB has applicationId `com.lelstore.app`, versionCode per EAS
+- [ ] AAB has applicationId `com.lelstore.mobile`, versionCode 10 (or higher per EAS)
 - [ ] Merged manifest has no `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` (\*)
 - [ ] Installed release build passes the starred checks above (\*)
 

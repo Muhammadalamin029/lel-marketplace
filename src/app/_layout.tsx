@@ -20,6 +20,7 @@ import {
 import { BRAND, COLORS } from "@/constants/brand";
 import { useAuthStore } from "@/store/authStore";
 import { registerForPushNotifications, setupNotificationHandlers } from "@/lib/pushNotifications";
+import { initReferralCapture } from "@/lib/referralDevice";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -46,6 +47,22 @@ export default function RootLayout() {
   useEffect(() => {
     const teardown = setupNotificationHandlers();
     return teardown;
+  }, []);
+
+  // Referral links: capture ?ref=CODE from cold-start and warm deep links.
+  useEffect(() => {
+    let active = true;
+    let teardown: (() => void) | undefined;
+    initReferralCapture()
+      .then((fn) => {
+        if (active) teardown = fn;
+        else fn();
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      teardown?.();
+    };
   }, []);
 
   // Push: register the device token once a session exists.
@@ -113,6 +130,9 @@ export default function RootLayout() {
       <Stack.Screen name="notifications" />
       <Stack.Screen name="edit-profile" />
       <Stack.Screen name="settings" />
+      <Stack.Screen name="referrals" />
+      <Stack.Screen name="referral-details" />
+      <Stack.Screen name="referral-reward" />
       </Stack>
       {!ready && (
         <View style={styles.splashOverlay}>

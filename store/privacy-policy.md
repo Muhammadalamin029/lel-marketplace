@@ -1,7 +1,7 @@
 # Privacy Policy — LEL Store (mobile app)
 
 Effective date: 2026-10-05
-Applies to: LEL Store, Android application ID `com.lelstore.app`,
+Applies to: LEL Store, Android application ID `com.lelstore.mobile`,
 published by LEL Store Ltd (Osun State, Nigeria).
 Full policy: https://lelstore.com/privacy (also in-app: Settings →
 Privacy Policy). This document summarises the mobile app's practices.

@@ -14,11 +14,12 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { Bell, ArrowRight } from "lucide-react-native";
+import { Bell, ArrowRight, Gift } from "lucide-react-native";
 import { ProductCard } from "@/components/ProductCard";
 import type { ProductCardItem } from "@/components/ProductCard";
 import { SearchBar } from "@/components/SearchBar";
 import { BRAND_ASSETS, COLORS } from "@/constants/brand";
+import { shadow } from "@/constants/shadows";
 import { productsApi, publicApi, categoriesApi, notificationsApi } from "@/api";
 import type {
   Car as CarType,
@@ -471,6 +472,34 @@ export default function HomeScreen() {
               </TouchableOpacity>
             ))}
           </ScrollView>
+        </View>
+
+        {/* ── Refer & Earn ── */}
+        <View className="mt-6 px-5">
+          <TouchableOpacity
+            onPress={() => router.push("/referrals" as any)}
+            activeOpacity={0.9}
+            className="rounded-2xl overflow-hidden"
+            style={shadow.card}
+          >
+            <View
+              className="flex-row items-center gap-3 p-4"
+              style={{ backgroundColor: COLORS.primarySoft }}
+            >
+              <View className="w-11 h-11 rounded-2xl bg-white items-center justify-center">
+                <Gift size={20} color={COLORS.primary} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-sm font-grotesk-extrabold text-gray-900">
+                  Refer friends, earn rewards
+                </Text>
+                <Text className="font-manrope text-[11px] text-gray-500 mt-0.5">
+                  Invite friends and unlock free products.
+                </Text>
+              </View>
+              <ArrowRight size={16} color={COLORS.primary} />
+            </View>
+          </TouchableOpacity>
         </View>
 
         {/* ── Recommended ── */}

@@ -13,7 +13,7 @@ App (not a game) · Free · Category: Shopping
 
 ## 3. Package name
 
-`com.lelstore.app`
+`com.lelstore.mobile`
 
 ## 4. Graphics (in this folder)
 

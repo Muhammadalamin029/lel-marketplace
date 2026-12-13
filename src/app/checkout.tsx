@@ -195,9 +195,8 @@ export default function CheckoutScreen() {
     if (!transfer?.reference) return;
     setVerifyingPayment(true);
     try {
-      const result = await paymentsApi.verify(transfer.reference) as { status?: string };
-      const status = String(result?.status ?? "success").toLowerCase();
-      if (!["success", "paid", "completed"].includes(status)) {
+      const completed = await paymentsApi.verifyCompleted(transfer.reference);
+      if (!completed) {
         Alert.alert("Payment not received yet", "We have not received your transfer yet. Please try again shortly after transferring.");
         return;
       }
@@ -425,15 +424,24 @@ export default function CheckoutScreen() {
                   <Text className="text-[13px] font-grotesk-bold text-gray-900">{fmt(subtotal)}</Text>
                 </View>
                 <View className="flex-row justify-between">
-                  <Text className="font-manrope text-[13px] text-gray-500">Delivery Fee</Text>
+                  <Text className="font-manrope text-[13px] text-gray-500">
+                    {deliveryType === "pickup" ? "Delivery Fee" : "Delivery Fee (estimate)"}
+                  </Text>
                   <Text className="text-[13px] font-grotesk-bold text-gray-900">
                     {deliveryType === "pickup" ? "Free" : fmt(deliveryFee)}
                   </Text>
                 </View>
                 <View className="flex-row justify-between">
-                  <Text className="text-sm font-grotesk-extrabold text-gray-900">Total</Text>
+                  <Text className="text-sm font-grotesk-extrabold text-gray-900">
+                    {deliveryType === "pickup" ? "Total" : "Estimated total"}
+                  </Text>
                   <Text className="text-sm font-grotesk-extrabold" style={{ color: COLORS.primary }}>{fmt(total)}</Text>
                 </View>
+                {deliveryType !== "pickup" && (
+                  <Text className="font-manrope text-[11px] text-gray-400">
+                    The final amount is confirmed when you continue.
+                  </Text>
+                )}
               </View>
             </View>
           </ScrollView>

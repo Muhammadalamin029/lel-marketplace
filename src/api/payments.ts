@@ -147,4 +147,20 @@ export const paymentsApi = {
     const { data } = await api.post("/payments/verify", { reference, transaction_id });
     return unwrapData(data);
   },
+
+  /**
+   * True only when the backend confirmed the payment. The backend answers
+   * 200 solely for completed payments and 402 while the money has not
+   * arrived; any other error is re-thrown. Never infer success from a
+   * missing status field.
+   */
+  async verifyCompleted(reference: string, transaction_id?: number): Promise<boolean> {
+    try {
+      const { data } = await api.post("/payments/verify", { reference, transaction_id });
+      return (data as { success?: boolean })?.success === true;
+    } catch (e: any) {
+      if (e?.response?.status === 402) return false;
+      throw e;
+    }
+  },
 };

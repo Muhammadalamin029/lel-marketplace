@@ -10,6 +10,7 @@ import { COLORS } from "@/constants/brand";
 import { fmt, formatDate } from "@/utils/format";
 import { ordersApi } from "@/api";
 import type { Order } from "@/api";
+import { orderStatusLabel } from "@/utils/orderStatus";
 
 const TABS = ["All", "Ongoing", "Delivered", "Cancelled"] as const;
 type Tab = typeof TABS[number];
@@ -30,9 +31,7 @@ function statusColor(status: string): string {
   }
 }
 
-function statusLabel(status: string): string {
-  return status.charAt(0).toUpperCase() + status.slice(1);
-}
+const statusLabel = orderStatusLabel;
 
 export default function OrdersScreen() {
   useRequireAuth();

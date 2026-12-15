@@ -10,6 +10,7 @@ import { fmt } from "@/utils/format";
 import { ordersApi, paymentsApi } from "@/api";
 import type { InstallmentEligibility, Order } from "@/api";
 import { useAuthStore } from "@/store/authStore";
+import { orderStatusLabel } from "@/utils/orderStatus";
 
 type TransferDetails = {
   account_number: string;
@@ -253,9 +254,8 @@ export default function OrderDetailsScreen() {
     if (!transfer?.reference) return;
     setPaymentBusy(true);
     try {
-      const result = await paymentsApi.verify(transfer.reference) as { status?: string };
-      const status = String(result?.status ?? "success").toLowerCase();
-      if (!["success", "paid", "completed"].includes(status)) {
+      const completed = await paymentsApi.verifyCompleted(transfer.reference);
+      if (!completed) {
         Alert.alert("Payment not received yet", "We have not received your transfer yet. Please try again shortly after transferring.");
         return;
       }
@@ -331,7 +331,7 @@ export default function OrderDetailsScreen() {
         {/* Status */}
         <View className="flex-row items-center gap-1.5 mb-4">
           <View className="w-2 h-2 rounded-full" style={{ backgroundColor: statusColor(order.status) }} />
-          <Text className="font-grotesk text-[13px] text-gray-700 capitalize">{order.status}</Text>
+          <Text className="font-grotesk text-[13px] text-gray-700">{orderStatusLabel(order.status)}</Text>
         </View>
 
         {/* Timeline */}

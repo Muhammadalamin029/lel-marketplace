@@ -12,9 +12,22 @@ module.exports = () => {
   const googleServicesFile =
     process.env.GOOGLE_SERVICES_JSON || "./google-services.json";
 
+  // iOS Google Sign-In needs the reversed client ID as a URL scheme. Android
+  // needs no plugin config (the OAuth client is matched by package + SHA-1),
+  // so the plugin is only added once the iOS client ID exists.
+  const iosUrlScheme = process.env.EXPO_PUBLIC_GOOGLE_IOS_URL_SCHEME;
+  const plugins = [...(base.plugins ?? [])];
+  if (iosUrlScheme) {
+    plugins.push([
+      "@react-native-google-signin/google-signin",
+      { iosUrlScheme },
+    ]);
+  }
+
   return {
     expo: {
       ...base,
+      plugins,
       android: {
         ...base.android,
         googleServicesFile,

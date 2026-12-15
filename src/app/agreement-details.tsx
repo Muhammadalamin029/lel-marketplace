@@ -233,9 +233,8 @@ export default function AgreementDetailsScreen() {
     if (!transfer?.reference) return;
     setIsPaying(true);
     try {
-      const result = await paymentsApi.verify(transfer.reference) as { status?: string };
-      const status = String(result?.status ?? "success").toLowerCase();
-      if (!["success", "paid", "completed"].includes(status)) {
+      const completed = await paymentsApi.verifyCompleted(transfer.reference);
+      if (!completed) {
         Alert.alert("Payment not received yet", "We have not received your transfer yet. Please try again shortly after transferring.");
         return;
       }
